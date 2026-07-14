@@ -1,0 +1,45 @@
+{
+  "title": "Comment Router Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "url": {
+      "title": "URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Original target URL"
+    },
+    "pageUrl": {
+      "title": "Page URL",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Page URL passed from backend"
+    },
+    "platform": {
+      "title": "Platform",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Detected platform, e.g. youtube, reddit, amazon"
+    },
+    "routeMode": {
+      "title": "Route Mode",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Routing mode"
+    },
+    "routeMatcher": {
+      "title": "Route Matcher",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Route matcher or strategy name"
+    },
+    "maxComments": {
+      "title": "Max Comments",
+      "type": "integer",
+      "editor": "number",
+      "description": "Maximum number of comments to fetch",
+      "default": 50
+    }
+  },
+  "required": []
+}

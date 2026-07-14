@@ -1,0 +1,59 @@
+{
+  "run": {
+    "timestamp": "2026-04-30T06:13:42Z",
+    "mode": "deep_comments",
+    "prompt_tag": "yt_KDorKy_deep_v1",
+    "git_commit": "c82e035f49de16093708d6b7696c0450faada686",
+    "dataset": {
+      "name": "youtube_KDorKy-13ak",
+      "path": "/Users/locc/Documents/Prj/LLM/5703-cs6-3/Backend Development/prompt_eval/datasets/yt_KDorKy-13ak.yaml",
+      "sha256": "fd76f656d463bc7a8d935fa419a954298d02791e5289d57085afb590d6268eb4",
+      "case_count": 1
+    },
+    "metrics": {
+      "rouge": true,
+      "bertscore": true,
+      "bertscore_model": "roberta-large"
+    }
+  },
+  "cases": [
+    {
+      "id": "youtube_KDorKy-13ak",
+      "source": "youtube",
+      "page_title": "Kendrick Lamar's Apple Music Super Bowl Halftime Show - YouTube",
+      "comment_count": 39,
+      "reference_count": 2,
+      "prediction": "Users are overwhelmingly praising Kendrick Lamar's Super Bowl halftime performance, with the discussion focusing on his mastery, the rich symbolism, and cultural commentary embedded within the act. While the ongoing feud with Drake provides context, the primary sentiment centers on the artistic and technical excellence of the performance, which viewers are actively returning to rewatch. This recurring engagement suggests the performance has resonated deeply, fostering a sense of shared appreciation within the hip-hop and music enthusiast community, despite the common annoyance of YouTube ads.",
+      "references": [
+        "Commenters praised Kendrick Lamar's Super Bowl halftime performance, highlighting its artistic and cultural significance. Many noted the impressive breath control and cardiovascular health demonstrated during the show, as well as the clever censorship that maintained the performance's flow. The inclusion of Samuel L. Jackson as Uncle Sam and the symbolic elements throughout the performance were also frequently mentioned as standout moments.",
+        "The performance was widely considered a masterclass, with some commenters suggesting it will be studied for years to come and is potentially the greatest halftime show ever. The interaction with the crowd, particularly during the \"A Minor\" chant, and the strategic bringing out of Serena Williams were seen as powerful moments. The sheer impact of the performance, including its success as a diss track, Grammy wins, and the halftime show itself, was described as unprecedented in hip-hop."
+      ],
+      "tags": [],
+      "metrics": {
+        "rouge": {
+          "rouge1_f1": 0.32214765100671133,
+          "rouge2_f1": 0.14965986394557823,
+          "rougeL_f1": 0.25503355704697983
+        },
+        "bert": {
+          "precision": 0.8710583448410034,
+          "recall": 0.8870673179626465,
+          "f1": 0.8789899349212646
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "count": 1,
+    "rouge": {
+      "rouge1_f1_mean": 0.32214765100671133,
+      "rouge2_f1_mean": 0.14965986394557823,
+      "rougeL_f1_mean": 0.25503355704697983
+    },
+    "bert": {
+      "precision_mean": 0.8710583448410034,
+      "recall_mean": 0.8870673179626465,
+      "f1_mean": 0.8789899349212646
+    }
+  }
+}

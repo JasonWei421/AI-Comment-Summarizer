@@ -1,0 +1,100 @@
+# ========================
+# 1. 隐私与安全 (绝对不能传)
+# ========================
+# 包含 API Key 的环境变量文件
+.env
+*.env
+.env.*
+# Exception: the template file (no secrets) is tracked so newcomers
+# know which variables to fill in. Keep it free of real values.
+!.env.example
+!**/.env.example
+
+# ========================
+# 2. Python & 后端相关
+# ========================
+# Python 虚拟环境
+venv/
+.venv/
+env/
+
+# Python 编译缓存 (极其容易污染仓库)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook 自动保存的检查点
+.ipynb_checkpoints/
+
+# ========================
+# 3. 前端 & Node.js 相关
+# ========================
+# 前端依赖包
+**/node_modules/
+
+# 前端打包生成的最终产物
+**/dist/
+**/build/
+
+# npm/yarn 错误日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================
+# 4. IDE & 编辑器设置
+# ========================
+# PyCharm / WebStorm 个人项目设置
+.idea/
+.claude
+# VS Code 个人设置 (如果你的队友用 VS Code)
+.vscode/
+
+# ========================
+# 5. 系统临时文件
+# ========================
+# macOS 系统文件
+.DS_Store
+
+# Windows 系统缓存
+Thumbs.db
+ehthumbs.db
+
+.venv312/
+
+# Local scraper caches
+**/.scraper_cache/
+
+
+# ========================
+# 6. Generated / temporary report files
+# ========================
+_filled.docx
+_first_report.docx
+_first_report.md
+_template.docx
+_template.md
+_template_extracted.md
+output.txt
+
+# Optional: ignore all temporary underscore-prefixed report files
+_*.docx
+_*.md
+
+# Unpacked Word document XML (artifact left over from the anthropic-skills
+# docx flow). The previous cleanup commit listed the .docx/.md outputs but
+# missed this directory — keep it out of future commits.
+_unpacked/
+
+# ========================
+# 7. Scraper / verification ad-hoc outputs at Backend Development root
+# ========================
+# Snapshots produced when running scrapers / probes manually.
+Backend Development/*_test.json
+Backend Development/scrape_result.json
+Backend Development/youtube_result.json
+Backend Development/generic_scrape_result.json
+# Ad-hoc verification scripts (the structured suite lives under verification/).
+Backend Development/verify_*.py
+# Accidental npm lockfile in the Python backend root.
+Backend Development/package-lock.json

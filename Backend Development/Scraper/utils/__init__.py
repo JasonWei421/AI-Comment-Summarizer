@@ -1,0 +1,31 @@
+from .scraper_utils import (
+    clean_text,
+    looks_like_comment,
+    parse_compact_number,
+    coerce_int,
+    coerce_number,
+    normalize_timestamp,
+    detect_platform,
+    fetch_html,
+    extract_page_title,
+    extract_runs_text,
+    extract_vote_count,
+    extract_youtube_replies_count,
+    extract_youtube_replies_count_from_text,
+    count_reddit_replies,
+    dedupe_comments,
+    apply_rank,
+    to_simple_dict,
+    comment_to_dict,
+    build_llm_comment_payload,
+    default_content_category,
+)
+
+from .pw_utils import (
+    dismiss_consent_dialog,
+    check_anti_bot,
+    read_first_locator_text,
+    extract_comment_from_container,
+    expand_reply_buttons,
+    collect_replies_from_thread,
+)

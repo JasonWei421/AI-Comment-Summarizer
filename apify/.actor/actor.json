@@ -1,0 +1,18 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "my-actor",
+    "title": "Comment-router",
+    "description": "Router Actor that dispatches per-platform comment-scraping calls (YouTube, Reddit, Amazon, TikTok, Google Maps, Google Play, BestBuy, Booking, LinkedIn, Instagram, Facebook, Agoda, Twitter/X) to specialized Apify Store Actors and normalizes their output into a unified comment item shape.",
+    "version": "0.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-crawlee-beautifulsoup",
+        "generatedBy": "Claude Code with Claude Opus 4.7"
+    },
+    "inputSchema": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

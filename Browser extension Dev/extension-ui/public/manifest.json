@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "LLM-based Online Comments Summarizer",
+  "version": "1.0.0",
+  "description": "A working agentic LLM-based browser extension that provides context-aware summaries of online comments across platforms.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Open Summarizer"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "contextMenus",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:8000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/commentDetector.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Comments",
+            "transformation": {
+                "fields": [
+                    "platform",
+                    "sourceUrl",
+                    "type",
+                    "author",
+                    "likes",
+                    "timestamp",
+                    "text",
+                    "source_comment_id",
+                    "parent_comment_id",
+                    "reply_depth"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "platform": { "label": "Platform", "format": "text" },
+                    "sourceUrl": { "label": "Source URL", "format": "link" },
+                    "type": { "label": "Type", "format": "text" },
+                    "author": { "label": "Author", "format": "text" },
+                    "likes": { "label": "Likes", "format": "number" },
+                    "timestamp": { "label": "Timestamp", "format": "text" },
+                    "text": { "label": "Text", "format": "text" },
+                    "source_comment_id": { "label": "Source Comment ID", "format": "text" },
+                    "parent_comment_id": { "label": "Parent Comment ID", "format": "text" },
+                    "reply_depth": { "label": "Reply Depth", "format": "number" }
+                }
+            }
+        }
+    }
+}

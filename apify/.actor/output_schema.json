@@ -1,0 +1,47 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Comment Router Output",
+  "type": "object",
+  "properties": {
+    "platform": {
+      "title": "Platform",
+      "type": "string",
+      "template": "{{platform}}"
+    },
+    "pageUrl": {
+      "title": "Page URL",
+      "type": "string",
+      "template": "{{pageUrl}}"
+    },
+    "comments": {
+      "title": "Comments",
+      "type": "array",
+      "template": "{{comments}}",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "likes": {
+            "type": "integer"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "total": {
+      "title": "Total",
+      "type": "integer",
+      "template": "{{total}}"
+    }
+  }
+}

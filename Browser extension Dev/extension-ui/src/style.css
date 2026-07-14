@@ -1,0 +1,159 @@
+/* src/style.css
+ *
+ * ─── Design tokens ──────────────────────────────────────────────────────
+ * Centralised palette and type scale. Component <style scoped> blocks reach
+ * for these via `var(--token)` so changing the visual language only touches
+ * this file. Tokens follow a strict semantic split:
+ *
+ *   --color-bg-*       backgrounds (page → card → subtle stripe)
+ *   --color-border-*   1px hairlines (card chrome, dividers)
+ *   --color-text-*     four-step text scale (primary → muted → caption)
+ *   --color-brand-*    brand blue, used ONLY for interactive accents
+ *                      (links, focus rings, tooltip hover, primary button)
+ *   --color-sentiment-* the green/yellow/red triad. RESTRICTED to the
+ *                      SentimentGauge component — never reuse green for
+ *                      "validity" or red for "delete" elsewhere, or the
+ *                      sentiment chart loses its semantic distinctness.
+ *   --color-state-*    neutral state chips (mixed/unknown/info)
+ *
+ *   --fs-* font sizes (4 steps)
+ *   --fw-* font weights (3 steps)
+ *   --space-* 8-pt-grid spacing scale
+ *   --radius-*  corner radii
+ */
+:root {
+  /* Backgrounds */
+  --color-bg-page: #f9fafb;
+  --color-bg-card: #ffffff;
+  --color-bg-stripe: #f3f4f6;
+
+  /* Borders / hairlines */
+  --color-border-default: #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  /* Text */
+  --color-text-primary: #1f2937;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-text-caption: #9ca3af;
+
+  /* Brand (interactive only) */
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-brand-soft: #dbeafe;
+
+  /* Sentiment palette (restricted to SentimentGauge) */
+  --color-sentiment-positive: #22c55e;
+  --color-sentiment-neutral: #f59e0b;
+  --color-sentiment-negative: #ef4444;
+
+  /* Tier palette: high/medium/low scores in behavior radar / metric bars.
+     Aliased onto the sentiment hues because the semantic axis is the same
+     ("higher is better, lower is worse"). Kept as a separate token set so
+     the architectural rule "sentiment tokens only inside SentimentGauge"
+     stays a clean rule, and so a future redesign can split them apart
+     without touching every component. */
+  --color-tier-high: var(--color-sentiment-positive);
+  --color-tier-medium: var(--color-sentiment-neutral);
+  --color-tier-low: var(--color-sentiment-negative);
+
+  /* Generic state chips */
+  --color-state-neutral-bg: #f3f4f6;
+  --color-state-neutral-text: #4b5563;
+  --color-state-info-bg: #eff6ff;
+  --color-state-info-text: #1d4ed8;
+
+  /* Destructive / error semantic. Used by ErrorState's danger icon, the
+     bottom-of-popup error text, and any future destructive button. Kept
+     separate from --color-sentiment-negative because the use cases don't
+     share a fate: a redesign that softens "negative reviews" to e.g.
+     amber should NOT also soften error-state UI. */
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+
+  /* Type scale */
+  --fs-caption: 11px;
+  --fs-body-sm: 12px;
+  --fs-body: 13px;
+  --fs-title: 14px;
+  --fs-display: 24px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+
+  /* Spacing — 4-pt grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Elevations */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-tooltip: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ─── Reset / popup viewport ─────────────────────────────────────────── */
+/* Chrome sizes the popup window to the body's content box, so leaving
+   `height: 550px` here pinned every state (idle, loading, result) to a
+   fixed 550px window regardless of the container's natural size. We
+   want the popup to *fit* its content, capped at 550px so long Deep
+   results still scroll inside the container. `min-height` is set on
+   the container itself when needed; the body just provides the
+   ceiling. */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 400px;
+  height: auto;
+  max-height: 550px;
+  overflow: hidden;
+  background-color: var(--color-bg-page);
+  /* System UI font stack — looks native on every platform Chrome runs on,
+     and avoids the Arial-on-Windows / -apple-system-on-macOS visual mismatch
+     the extension had before. */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, "Noto Sans", "PingFang SC",
+               "Microsoft YaHei", sans-serif;
+  color: var(--color-text-primary);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* Match the body's auto-sizing — `height: 100%` would resolve to
+     0 against an auto-sized parent. `min-height: 100%` lets the app
+     shell stretch to whatever vertical room the popup actually uses. */
+  min-height: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  display: flex;
+}
+
+/* ─── Scrollbar (popup-wide) ─────────────────────────────────────────── */
+/* Hidden visually while keeping scroll capability — the popup body is
+   narrow enough that a visible scrollbar ate ~6px of horizontal space
+   on every state and added a heavy "this is a scroll surface" vibe to
+   what is mostly a card-stack. Mouse-wheel / trackpad scroll still
+   works on Chrome / Safari / Firefox; the bar just doesn't paint. */
+* {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* legacy Edge / IE */
+}
+::-webkit-scrollbar {              /* Chrome / Safari / Edge */
+  width: 0;
+  height: 0;
+  display: none;
+}

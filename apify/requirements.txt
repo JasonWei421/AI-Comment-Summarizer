@@ -1,0 +1,11 @@
+# Feel free to add your Python dependencies below. For formatting guidelines, see:
+# https://pip.pypa.io/en/latest/reference/requirements-file-format/
+
+# Apify Actor SDK — provides Actor.init / push_data / log etc.
+apify >= 3.0.0, < 4.0.0
+
+# Apify API client — used by my_actor/helpers.py to dispatch downstream
+# platform-specific store Actors (YouTube / Amazon / Reddit / ...).
+# Normally pulled in transitively by `apify`, listed explicitly so the
+# image build does not depend on transitive resolution.
+apify-client

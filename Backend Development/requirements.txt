@@ -1,0 +1,12 @@
+fastapi #connect the frontend and backend
+uvicorn #run the server
+requests  #get the html content of the page
+beautifulsoup4 #parse content
+python-dateutil #flexible English-date parsing fallback in normalize_timestamp
+playwright
+pydantic
+pydantic-settings
+python-dotenv
+langchain-core
+langchain-google-genai
+langchain-openai==1.1.14

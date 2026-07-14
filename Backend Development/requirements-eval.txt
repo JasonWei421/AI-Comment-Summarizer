@@ -1,0 +1,5 @@
+pyyaml>=6.0.0
+rouge-score>=0.1.2
+bert-score>=0.3.13
+tqdm>=4.66.0
+
