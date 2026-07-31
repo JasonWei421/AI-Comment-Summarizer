@@ -1,333 +1,262 @@
-# 🚀 Capstone Project — Group CS6: AI Comment Summarizer
+# AI Comment Summarizer
 
-Chrome extension that, in one click on any supported web page, produces an
-**opinion-balanced summary** of the comment section. Anchors the LLM-generated
-summary on the most representative voices (not just the most up-voted ones) and
-surfaces a contrasting minority opinion alongside the dominant view.
+AI Comment Summarizer is a team capstone project that summarizes public
+comment sections from a Chrome extension. The extension collects comments from
+the active page, sends them to a FastAPI backend, and returns an
+opinion-balanced summary grounded in representative comments rather than only
+the most-liked replies.
 
-Supported platforms today (auto-detected by URL): **YouTube, Reddit, X /
-Twitter, TikTok, LinkedIn, Bilibili, Google Maps Reviews, Amazon Reviews,
-BestBuy, Booking, Agoda, Facebook, Instagram**, plus a **Generic fallback** for
-any unmatched review-bearing page.
+This repository presents the complete team project. Individual contribution
+details should be added by the repository owner before using it as a personal
+portfolio item.
 
----
+## What It Does
 
-## 💻 Tech Stack
+- Runs as a Chrome Manifest V3 popup extension.
+- Detects supported comment/review pages and can start analysis from the
+  active browser tab.
+- Provides a fast Basic Analysis path from visible page HTML.
+- Provides a Deep Comment Analysis path that can use backend-side Playwright
+  scraping and optional Apify cloud routing.
+- Ranks comments before LLM summarization so the summary is anchored on
+  representative, high-signal comments.
+- Returns summary, sentiment, themes, context notes, behavioral profile signals,
+  and representative comments.
+- Supports cancellation and per-URL caching for long-running analysis.
 
-* **Frontend** — Vue 3 (Composition API) + Vite, Chrome MV3 popup
-  (`default_popup` — not Side Panel), Echarts for sentiment / behaviour
-  visualisation.
-* **Backend** — Python, FastAPI, Uvicorn, Playwright (headless Chromium)
-  for deep-mode scraping, optional Apify integration for managed
-  review-platform tasks.
-* **AI / LLM** — Pluggable provider via `LLM_PROVIDER`:
-  * `qwen` (default in practice): Qwen via DashScope's OpenAI-compatible
-    endpoint.
-  * `gemini`: Google Gemini (`gemini-2.5-flash-lite`) via `langchain-google-genai`.
+## Current Platform Support
 
-  Anchored-summary pipeline: pre-rank comments by importance, split into
-  HIGH-IMPORTANCE / OTHER groups in the prompt, instruct the LLM to ground
-  its synthesis on the high-importance group. See
-  [`Browser extension Dev/extension-ui/public/comments/RANKING_ALGORITHM_SIMPLE.md`](Browser%20extension%20Dev/extension-ui/public/comments/RANKING_ALGORITHM_SIMPLE.md).
+Support varies by layer. The project should not be read as claiming identical
+coverage on every platform.
 
----
+Basic mode has explicit parsers or platform-aware handling for:
 
-## 📁 Directory Structure
+- YouTube
+- Reddit
+- Bilibili
+- X / Twitter
+- TikTok
+- LinkedIn
+- Google Maps reviews
+- Amazon reviews
+- BestBuy reviews
+- Booking.com reviews
+- Agoda reviews
+- Facebook comments
+- Instagram comments
+- Generic review/comment pages
+
+The extension's current auto-start settings UI lists a smaller adapted set:
+YouTube, Reddit, Bilibili, Google Maps reviews, X / Twitter, Amazon reviews,
+and Booking.com reviews.
+
+Deep mode can combine local Playwright strategies, embedded review API
+adapters, and optional Apify routing. Apify-backed platforms require a configured
+Apify token and router task; otherwise deep mode falls back to local scraping
+where possible.
+
+## Technical Highlights
+
+- **Two-stage analysis:** Basic mode prioritizes speed using visible DOM;
+  Deep mode expands coverage with backend scraping and richer LLM analysis.
+- **Anchored summarization:** comments are scored before prompting, then split
+  into high-importance and secondary groups so the LLM is grounded in
+  representative evidence.
+- **Multi-agent backend pipeline:** separate agents handle basic summary,
+  topic/sentiment, context/profile, aggregation, chunking, retries, and provider
+  selection.
+- **Scraper architecture:** platform-specific parsers are separated from shared
+  cleaning, deduplication, page-readiness, Playwright, and Apify integration
+  utilities.
+- **Resilience features:** cooperative cancellation, in-memory analysis cache,
+  basic-comment cache, scraper fallbacks, token masking in Apify error paths,
+  and verification modules for known edge cases.
+
+## Repository Layout
 
 ```text
-Capstone-CS6/
-├── Browser extension Dev/        # Chrome extension
-│   └── extension-ui/             # Vue 3 source + popup + content script
-│       ├── public/
-│       │   ├── background.js     # MV3 service worker
-│       │   ├── comments/         # Ranking algorithm + spec md
-│       │   ├── analysis/         # Per-tab snapshot + storage helpers
-│       │   ├── content/          # Comment detector content script
-│       │   └── constants/        # Platforms, storage keys, configs
-│       └── src/                  # Vue popup components + SettingsDrawer
-├── Backend Development/
-│   ├── main.py                   # FastAPI entry (`/api/analyze`, `/api/cancel`)
-│   ├── Scraper/                  # Normal + Deep scraper layer (see Scraper/README.md)
-│   ├── Model/                    # LLM agents + provider switch (Qwen / Gemini)
-│   ├── prompt_eval/              # ROUGE + BERTScore harness
-│   ├── verification/             # Backend / scraper / model integration checks
-│   └── .env                      # ⚠️ API keys (DO NOT COMMIT)
-├── module/                       # Legacy notebooks (experimental)
-├── .gitignore
-└── README.md
+.
++-- Browser extension Dev/
+|   +-- extension-ui/              # Vue 3 + Vite Chrome MV3 extension
+|       +-- public/                # manifest, service worker, content scripts
+|       +-- src/                   # popup UI and components
+|       +-- package.json
+|       +-- .env.example
++-- Backend Development/
+|   +-- main.py                    # FastAPI entrypoint
+|   +-- Scraper/                   # basic/deep comment collection layer
+|   +-- Model/                     # LLM agents and schemas
+|   +-- ApifyActor/                # Apify runtime wrapper for internal scraper
+|   +-- prompt_eval/               # prompt evaluation harness
+|   +-- verification/              # unittest-based backend/scraper/model checks
+|   +-- requirements.txt
+|   +-- requirements-eval.txt
+|   +-- .env.example
++-- apify/                         # Apify cloud comment-router actor
++-- docs/
+|   +-- DEVELOPMENT_HISTORY.md
+|   +-- VERIFICATION.md
++-- .gitignore
 ```
 
----
+Detailed subsystem docs:
 
-## 🛠 Workflow & Collaboration Guidelines
+- [Extension UI](Browser%20extension%20Dev/extension-ui/README.md)
+- [Scraper architecture](Backend%20Development/Scraper/README.md)
+- [Model architecture](Backend%20Development/Model/README.md)
+- [Backend Apify actor](Backend%20Development/ApifyActor/README.md)
+- [Apify router actor](apify/README.md)
+- [Development history](docs/DEVELOPMENT_HISTORY.md)
+- [Verification guide](docs/VERIFICATION.md)
 
-We follow a strict **"Individual Branch → Pull Request → Main"** model.
+## Tech Stack
 
-### ⚠️ Strict Rule: No Direct Commits to Main
+- **Frontend:** Vue 3, Vite, Chrome Manifest V3 extension APIs.
+- **Backend API:** Python, FastAPI, Uvicorn, Pydantic.
+- **Scraping:** BeautifulSoup, requests, Playwright Chromium, platform-specific
+  parsers, optional Apify cloud actor routing.
+- **LLM layer:** LangChain Core, Gemini via `langchain-google-genai`, Qwen via
+  DashScope's OpenAI-compatible endpoint.
+- **Evaluation:** `unittest` verification modules, optional ROUGE/BERTScore
+  prompt evaluation harness.
 
-* **Direct pushes to `main` are prohibited.**
-* All development happens on a personal branch and lands on `main` via PR.
+## Local Setup
 
-### 1. Branch Management
+### 1. Backend
 
-Every member uses a personal branch.
-
-* **Naming convention:** `module-NAME` or `feature-NAME` (e.g.
-  `feature-FE-charts`, `module-JIATAO`).
-* **Create your branch:**
-
-  ```bash
-  git checkout main && git pull origin main
-  git checkout -b feature-YOURNAME
-  git push -u origin feature-YOURNAME
-  ```
-
-### 2. Integration Process
-
-* Develop on your personal branch.
-* Open a Pull Request to merge into `main`.
-* At least one team member reviews before merge.
-
----
-
-## 🚀 How to Run the Project Locally
-
-### ⚠️ Prerequisites for the Backend
-
-You **must** install the Playwright browsers once, otherwise deep-mode
-scraping crashes:
+Use Python 3.12 or a compatible modern Python 3 version.
 
 ```bash
 cd "Backend Development"
-pip install -r requirements.txt
-playwright install chromium
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+copy .env.example .env
 ```
 
-### Starting the Application
+Edit `Backend Development/.env` and set one LLM provider key:
 
-Open **two terminals**.
+```env
+LLM_PROVIDER=qwen
+DASHSCOPE_API_KEY=your_dashscope_key_here
+```
 
-**Terminal 1 — Backend (FastAPI):**
+or:
+
+```env
+LLM_PROVIDER=gemini
+GOOGLE_API_KEY=your_google_api_key_here
+```
+
+Apify is optional for local development. Keep `APIFY_ENABLED=false` unless you
+have a router actor and token configured.
+
+Start the backend:
 
 ```bash
 cd "Backend Development"
-# venv activated
-uvicorn main:app --reload
-# Listens on http://127.0.0.1:8000
+.venv\Scripts\activate
+python -m uvicorn main:app --reload
 ```
 
-**Terminal 2 — Frontend (Chrome extension):**
+The API listens at `http://127.0.0.1:8000`.
+
+### 2. Chrome Extension
 
 ```bash
 cd "Browser extension Dev/extension-ui"
-# Run `npm install` once first
+npm install
 npm run build
 ```
 
-After `npm run build` finishes a `dist/` folder appears. Load it in Chrome:
+Load the built extension:
 
 1. Open `chrome://extensions/`.
-2. Enable **Developer mode** (top-right toggle).
-3. Click **Load unpacked** → select the `dist/` folder.
-4. Pin the extension to the toolbar and open any page from the supported
-   platform list above to test.
+2. Enable Developer mode.
+3. Click **Load unpacked**.
+4. Select `Browser extension Dev/extension-ui/dist`.
 
----
+Local builds default to `http://localhost:8000` for the backend. To build
+against another backend host, set `VITE_BACKEND_BASE_URL` in
+`Browser extension Dev/extension-ui/.env` before running `npm run build`.
 
-## 🧪 How to Test the Backend Independently
+## API Overview
 
-### Environment configuration
+The extension uses these backend endpoints:
 
-Create `Backend Development/.env`. You only need to populate keys for the
-LLM provider you plan to use; the other block can stay empty.
+- `GET /` - health check.
+- `GET /api/platform-profile?page_url=...` - platform and routing preflight.
+- `POST /api/analyze` - runs Basic or Deep analysis.
+- `POST /api/cancel` - cancels an in-flight analysis task.
 
-```env
-# --- LLM provider switch ---
-LLM_PROVIDER=qwen          # or "gemini"
-
-# --- Qwen / DashScope (default) ---
-DASHSCOPE_API_KEY=...
-QWEN_MODEL=qwen3.5-flash
-QWEN_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
-QWEN_ENABLE_THINKING=false
-
-# --- Gemini (alternative) ---
-GOOGLE_API_KEY=...
-GEMINI_MODEL=gemini-2.5-flash-lite
-
-# --- LLM resilience controls (optional, defaults are fine) ---
-LLM_MAX_CONCURRENCY=2
-LLM_RETRY_MAX_ATTEMPTS=3
-LLM_RETRY_INITIAL_DELAY_S=1.0
-LLM_RETRY_MAX_DELAY_S=30.0
-
-# --- Apify (optional — enables managed deep-mode scraping for
-#     mainstream sites like Amazon / Booking / BestBuy) ---
-APIFY_ENABLED=false
-APIFY_API_TOKEN=...
-APIFY_TASK_ROUTER=...
-APIFY_ASSIST_TRIGGER_COUNT=100
-APIFY_TIMEOUT_SECONDS=180
-```
-
-### Probe the analyze endpoint
-
-Works on any supported platform URL (not just YouTube):
+Example Basic Analysis request:
 
 ```bash
 curl -sS -X POST http://127.0.0.1:8000/api/analyze \
   -H "Content-Type: application/json" \
-  -d '{
-        "page_url":"https://www.youtube.com/watch?v=KDorKy-13ak",
-        "mode":"basic",
-        "raw_html":"<html>...</html>"
-      }' \
-| python -m json.tool
+  -d "{\"page_url\":\"https://www.youtube.com/watch?v=KDorKy-13ak\",\"mode\":\"basic\",\"raw_html\":\"<html>...</html>\"}"
 ```
 
-`mode` can be `basic` (parses the supplied `raw_html`) or `deep_comments`
-(spins up Playwright on the backend). The `raw_html` field is the comment
-section's outer HTML — for `basic` it's required; for `deep_comments` it's
-optional and used as a seed when present.
+`raw_html` is required for Basic mode because it parses the page DOM captured by
+the extension. Deep mode can use `raw_html` as a seed but may also fetch comments
+from the backend.
 
----
+## Testing And Verification
 
-## 📅 Agile Sprint Plan (historical record)
-
-Use `[x]` for done, `[ ]` for not yet. Items below capture what each weekly
-sprint produced. Keep this section for the audit trail; it isn't the
-authoritative "current capability" list — that lives in the tech stack &
-supported-platform section above.
-
-### 🏁 Week 5: Real Data Integration
-
-- [x] **[Frontend]** `chrome.tabs.query` to fetch the active-tab URL.
-- [x] **[Frontend]** Pass the real URL in the request payload.
-- [x] **[Frontend]** Multi-stage loading messages + localised UI.
-- [x] **[Backend]** Python scraper that fetches the top 50–100 comments.
-- [x] **[Backend]** Upgrade scraper to headless Playwright.
-- [x] **[Backend]** Data-cleaning pipeline (HTML, emoji, short stubs).
-- [x] **[AI/LLM]** Prompt stress-testing on real corpora.
-
-### 📊 Week 6: Multi-Agent Architecture & Data Viz
-
-- [x] **[Frontend]** Echarts radar (`behavior`) + gauge (`sentiment`).
-- [x] **[Frontend]** Move ranking signal calculation to the frontend.
-- [x] **[AI/LLM]** Move agent orchestration onto LangChain primitives.
-- [x] **[AI/LLM]** Expert agents: `summary`, `profile`, `sentiment`, `coordinator`.
-- [x] **[Backend]** Async `run_in_threadpool` to avoid blocking.
-
-### 🛡️ Week 7: Two-Stage Architecture, Cancel Button, Fast Path
-
-- [x] **[Frontend]** In-progress **Cancel Analysis** button.
-- [x] **[Frontend]** Two-action result footer: Clear / Deep Analysis.
-- [x] **[Frontend]** Lightweight content-script extraction for the first pass.
-- [x] **[Frontend]** Local-side calculation for radar / sentiment / ranking.
-- [x] **[Backend]** Two-stage pipeline: basic (fast) + `deep_comments` (rich).
-- [x] **[Backend]** API contract: `mode`, `fetch_comments`, richer payloads.
-- [x] **[Backend]** Scraper enrichment: likes / timestamps / metadata.
-- [x] **[Backend]** In-memory caching (per-URL, 30 min TTL).
-- [x] **[Backend]** Scraper hardening: pagination, `TargetClosedError`, anti-bot.
-- [x] **[AI/LLM]** Super-prompt + Pydantic structured output.
-- [x] **[AI/LLM]** Pre-LLM sanitisation for slang / noise / safety triggers.
-
-### 🚀 Week 8: Deep Analysis Maturation & Scaling
-
-- [x] **[Backend/AI]** Finalise the deep-analysis pipeline + LLM-based scraping.
-- [x] **[Backend/AI]** Fix context-window truncation past 50 comments.
-- [x] **[Backend/AI]** Map-Reduce chunking for long contexts.
-- [x] **[Backend]** Merge fast-path + deep-path results gracefully.
-- [x] **[Backend]** True backend task cancellation via `cancel_event`.
-- [x] **[Frontend]** Behavior Radar dimensions:
-  Participation / Expertise / Constructiveness / Consensus / Freshness.
-
-### 🐛 Week 9: Beta Testing & Bug Bash
-
-- [x] **[All]** Cross-testing on extreme scenarios (0 comments, restricted pages, …).
-- [ ] **[Backend]** Cloud deployment of the FastAPI backend.
-- [x] **[Frontend]** Echarts on-demand loading to shrink the bundle.
-- [x] **[Frontend]** Refine scrollbar aesthetics and scaling.
-- [x] **[Frontend]** "Source attribution" — golden comments alongside the summary.
-
-### 📈 Week 10: Algorithm Polish & Anchored Summarisation
-
-- [x] **[All]** Unified ranking formula with temporal-confidence weight `α`.
-- [x] **[All]** LLM anchoring: top-K split (HIGH-IMPORTANCE / OTHER) in the prompt.
-- [x] **[All]** Weighted headline sentiment $\widehat{V}$ (gauge weighted, bars not).
-- [x] **[All]** Layered summary-first popup design.
-
-### 🛠 Week 11: Extension UX Overhaul & Reliability
-
-- [x] **[Frontend]** Settings drawer + per-platform brand-color icons.
-- [x] **[Frontend]** Header utility cluster (Clear + gear with state dot).
-- [x] **[Frontend]** Popup auto-sizes to content per state.
-- [x] **[Frontend]** SW-restart-resilient cancel (hot path + cold path).
-- [x] **[Frontend]** Run-equivalent URL normalisation (BestBuy review-tab case).
-- [x] **[Scraper]** No-growth early stop in `scroll_for_comments` + adaptive loops.
-- [x] **[Scraper]** Ad / sponsored label filter in load-more click detection.
-
-### 🎬 Week 12: Final Delivery & Presentation
-
-- [ ] **[All]** Code freeze; final production build.
-- [ ] **[All]** Final report + demo video.
-
----
-
-## Backend Verification Layout
-
-Backend verification modules live under `Backend Development/verification/`,
-organised by layer (backend / scraper / model). The list below is current at
-final-report time — run `find Backend\ Development/verification -name '*.py'`
-to enumerate.
-
-```text
-Backend Development/verification/
-├── backend/
-│   ├── basic_comment_cache.py
-│   └── linkedin_basic_backend_route.py
-├── scraper/
-│   ├── deep_analysis_uses_basic_comments.py
-│   ├── deep_analysis_cancellation.py
-│   ├── deep_comment_cache.py
-│   ├── bestbuy_fast_fallback.py
-│   ├── bilibili_text_truncation.py
-│   ├── booking_basic_extraction.py
-│   ├── comment_cleaner_ui_cta.py
-│   ├── content_noise_primitives.py
-│   ├── extreme_scenarios.py
-│   ├── linkedin_apify_platform.py
-│   ├── linkedin_feed_focused_post.py
-│   ├── linkedin_feed_url_synthesis.py
-│   ├── linkedin_normal_parser.py
-│   ├── linkedin_obfuscated_feed.py
-│   ├── non_analyzable_aggregator_gate.py
-│   ├── tiktok_text_truncation.py
-│   ├── twitter_comments_apify_platform.py
-│   ├── x_discover_more_boundary.py
-│   ├── x_promoted_tweet_filter.py
-│   └── youtube_basic_likes.py
-└── model/
-    ├── chunking_behavior.py
-    ├── context_temporal_validity.py
-    ├── llm_content_filter_fallback.py
-    └── agent_pipeline_runner.py
-```
-
-Run the automated verification suite with `unittest`:
+Run the core verification suite from `Backend Development`:
 
 ```bash
-cd "Backend Development"
-# Examples — substitute the modules you want to run, or use discovery.
-..\venv\Scripts\python.exe -m unittest \
-  verification.backend.basic_comment_cache \
-  verification.scraper.deep_analysis_uses_basic_comments \
-  verification.scraper.deep_analysis_cancellation \
-  verification.scraper.deep_comment_cache \
-  verification.model.chunking_behavior
-
-# Or auto-discover everything under verification/:
-..\venv\Scripts\python.exe -m unittest discover -s verification -p "*.py"
+python -m unittest discover -s verification -p "*.py"
 ```
 
-`verification/model/agent_pipeline_runner.py` remains a direct runner for
-manual LLM pipeline checks (not a unittest module).
+Some verification modules touch scraper, Playwright, or LLM-adjacent behavior
+and may require installed browsers or provider credentials. See
+[docs/VERIFICATION.md](docs/VERIFICATION.md) for the module layout, focused
+commands, and known manual checks.
+
+Prompt evaluation lives under `Backend Development/prompt_eval/` and can compare
+model outputs with reference summaries using ROUGE and BERTScore. These metrics
+are useful for prompt iteration but do not prove factual faithfulness by
+themselves.
+
+## Configuration And Secrets
+
+Tracked files only contain placeholders. Real credentials should live in ignored
+`.env` files or deployment secret stores.
+
+Backend configuration is read from:
+
+```text
+Backend Development/.env
+```
+
+Important variables:
+
+- `LLM_PROVIDER`: `qwen` or `gemini`.
+- `DASHSCOPE_API_KEY`: required when `LLM_PROVIDER=qwen`.
+- `GOOGLE_API_KEY`: required when `LLM_PROVIDER=gemini`.
+- `APIFY_ENABLED`: set `true` only when Apify credentials and router task are
+  configured.
+- `APIFY_API_TOKEN`, `APIFY_TASK_ROUTER`: required for the specialized Apify
+  router path.
+
+Frontend build-time configuration is read from:
+
+```text
+Browser extension Dev/extension-ui/.env
+```
+
+Common frontend variables:
+
+- `VITE_BACKEND_BASE_URL`
+- `VITE_MAX_CONCURRENT_ANALYSES`
+
+## Public-Release Notes
+
+- No license is currently included. Add a license only after the team confirms
+  the intended open-source terms.
+- This is a team capstone project. Add a short, accurate personal contribution
+  section before using the repository in an individual job application.
+- If any real API key was ever committed in another clone or branch, rotate it
+  before making the repository public.

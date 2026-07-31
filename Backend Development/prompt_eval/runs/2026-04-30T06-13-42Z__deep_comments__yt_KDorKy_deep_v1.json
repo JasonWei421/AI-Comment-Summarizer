@@ -6,7 +6,7 @@
     "git_commit": "c82e035f49de16093708d6b7696c0450faada686",
     "dataset": {
       "name": "youtube_KDorKy-13ak",
-      "path": "/Users/locc/Documents/Prj/LLM/5703-cs6-3/Backend Development/prompt_eval/datasets/yt_KDorKy-13ak.yaml",
+      "path": "prompt_eval/datasets/yt_KDorKy-13ak.yaml",
       "sha256": "fd76f656d463bc7a8d935fa419a954298d02791e5289d57085afb590d6268eb4",
       "case_count": 1
     },

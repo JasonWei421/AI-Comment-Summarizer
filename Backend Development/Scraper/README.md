@@ -162,7 +162,10 @@ main.py
 - `InstagramComments` (via `social_comments_normal`)
 - `Generic`
 
-These are detected in [scraper_utils.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/utils/scraper_utils.py:1>) (`detect_platform`), refined by [page_types.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/normal/detection/page_types.py:1>), and dispatched in [scraper_normal.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/normal/scraper_normal.py:1>).
+These are detected in [`utils/scraper_utils.py`](utils/scraper_utils.py)
+(`detect_platform`), refined by
+[`normal/detection/page_types.py`](normal/detection/page_types.py), and
+dispatched in [`normal/scraper_normal.py`](normal/scraper_normal.py).
 
 ### Platform detection rules
 
@@ -497,10 +500,10 @@ Routing behavior:
 
 Main implementation files:
 
-- [scraper_deep.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/deep/scraper_deep.py:1>)
-- [router.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/deep/apify/router.py:1>)
-- [client.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/deep/apify/client.py:1>)
-- [normalizer.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/deep/apify/normalizer.py:1>)
+- [`deep/scraper_deep.py`](deep/scraper_deep.py)
+- [`deep/apify/router.py`](deep/apify/router.py)
+- [`deep/apify/client.py`](deep/apify/client.py)
+- [`deep/apify/normalizer.py`](deep/apify/normalizer.py)
 
 ### Deep Apify Assist
 
@@ -515,9 +518,9 @@ Trigger behavior:
 
 Main implementation files:
 
-- [scraper_deep.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/deep/scraper_deep.py:1>)
-- [assist.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/deep/apify/assist.py:1>)
-- [integration_settings.py](</D:/Capstone-CS6/5703-cs6-3/Backend Development/Scraper/config/integration_settings.py:1>)
+- [`deep/scraper_deep.py`](deep/scraper_deep.py)
+- [`deep/apify/assist.py`](deep/apify/assist.py)
+- [`config/integration_settings.py`](config/integration_settings.py)
 
 Debug logs added for troubleshooting:
 

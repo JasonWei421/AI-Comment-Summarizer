@@ -1,31 +1,35 @@
-# ApifyActor (run our Playwright scraper on Apify Cloud)
+# ApifyActor
 
-This contains the **Apify Actor entrypoint code** for running our internal Playwright-based scraping pipeline in the Apify environment.
+This package contains an Apify Actor wrapper for running the project's internal
+Playwright-based scraping pipeline in an Apify environment.
 
-## What this Actor does
+It is separate from the `apify/` comment-router actor. This package wraps the
+local scraper implementation; the `apify/` actor routes to downstream Apify
+Store actors.
+
+## What It Does
 
 - Reads an Apify Actor input payload containing a target URL.
-- Runs `Scraper.deep.playwright.scrape_reviews()` using a `ScrapeConfig`.
-- Writes debugging artifacts (HTML, screenshots, diagnostics) to Apify key-value store.
-- Pushes the scraped reviews/comments to the Apify dataset.
+- Runs the internal Playwright scraper with a `ScrapeConfig`.
+- Writes optional debug artifacts such as HTML snapshots, screenshots, and
+  diagnostics.
+- Pushes scraped comments or reviews to the Apify dataset.
 
-## Core modules
+## Core Modules
 
-- `apify_main.py` – Apify runtime entrypoint (reads input, runs Playwright scraper, saves debug artifacts)
-- `main.py` – minimal wrapper to run `apify_main.main()`
-- `cli_main.py` – local CLI runner for the same scraper (no Apify needed)
+- `apify_main.py` - Apify runtime entrypoint.
+- `main.py` - minimal wrapper around `apify_main.main()`.
+- `cli_main.py` - local CLI runner for the same scraper.
 
-Deeper docs live in `docs/`:
+Additional docs:
 
-- `docs/ARCHITECTURE.md`
-- `docs/DEPLOYMENT.md`
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
-## Local usage (CLI)
-
-Using the CLI is recommended for local development and debugging.
+## Local CLI Usage
 
 ```bash
-cd Backend Development
+cd "Backend Development"
 python -m ApifyActor.cli_main \
   --url "https://example.com" \
   --platform "Generic" \
@@ -34,22 +38,17 @@ python -m ApifyActor.cli_main \
   --save-debug-html
 ```
 
-Output:
+The command writes a JSON array to `--output-json`. Debug files are written next
+to the output file when `--save-debug-html` is enabled.
 
-- JSON array written to the `--output-json` path
-- Optional `*.debug.html`, staged `*.html`, `*.png`, and diagnostics `*.json` files next to it
-
-## Apify Cloud usage
+## Apify Cloud Usage
 
 On Apify Cloud, the entrypoint function is `ApifyActor/apify_main.py:main`.
 
-Actor input supports these common fields:
+Common input fields:
 
-- `pageUrl` or `url` or `startUrls[0].url`
-- `platform` (defaults to `Generic`)
-- `maxComments` or `maxItems` (defaults to 100)
-- `scrollRounds` (defaults to 8)
-- `scrollPauseMs` (defaults to 1200)
-
-Debug artifacts are stored via `Actor.set_value()` and can be downloaded from the run's key-value store.
-
+- `pageUrl`, `url`, or `startUrls[0].url`.
+- `platform`, defaulting to `Generic`.
+- `maxComments` or `maxItems`, defaulting to `100`.
+- `scrollRounds`, defaulting to `8`.
+- `scrollPauseMs`, defaulting to `1200`.

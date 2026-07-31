@@ -1,51 +1,50 @@
-# Comment Router (Apify Cloud Actor)
+# Comment Router Apify Actor
 
-This is the **Apify Actor** that runs on **Apify Cloud** (or locally via `apify run`).
+This directory contains the Apify Cloud actor used as an optional router for
+Deep Comment Analysis.
 
-The Actor is a **router + normalizer** for comment/review scraping:
+The actor receives a target URL and platform name, dispatches to a configured
+downstream Apify actor, normalizes the raw output, and writes unified
+comment-like records to the default Apify dataset.
 
-1. It receives a JSON input like `{ platform, url/pageUrl, maxComments }`.
-2. It selects a platform-specific fetcher (YouTube/Reddit/Amazon/…)
-3. The fetcher calls a *downstream Apify Actor* (often a third-party scraper).
-4. Raw output is mapped to a **unified comment schema**.
-5. The Actor writes normalized items to the default Apify dataset.
+## Core Modules
 
-## Core modules
+- `my_actor/main.py` - actor entrypoint, input validation, dispatch.
+- `my_actor/fetchers.py` - platform-specific downstream actor calls.
+- `my_actor/helpers.py` - run, poll, dataset, timeout, and client utilities.
+- `my_actor/mappers.py` - raw output mapping to the unified comment schema.
+- `my_actor/config.py` - downstream actor IDs and platform normalization.
 
-- `my_actor/main.py` – entrypoint, input sanitization, dispatch to fetchers
-- `my_actor/fetchers.py` – platform-specific downstream actor calls
-- `my_actor/helpers.py` – run/poll/fetch dataset utilities + timeouts
-- `my_actor/mappers.py` – field mapping to the unified schema
-- `my_actor/config.py` – downstream actor IDs + platform normalization
+Detailed docs:
 
-Deeper detail documents are in `docs/`:
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
-- `docs/ARCHITECTURE.md`
-- `docs/DEPLOYMENT.md`
+## Local Development
 
-## Local development
-
-Install Apify CLI and run locally:
+Install the Apify CLI, then run:
 
 ```bash
-brew install apify-cli
 apify run
 ```
 
 After the first run, local input is stored in:
 
-- `storage/key_value_stores/default/INPUT.json`
+```text
+storage/key_value_stores/default/INPUT.json
+```
 
-Edit that file and re-run `apify run` to iterate.
+Edit that file and rerun `apify run` to iterate.
 
-## Required environment variables (Cloud)
+## Required Environment Variables
 
-This Actor can call *other* Actors. If it runs with limited permissions, it needs an explicit token to start downstream actors.
+This actor can call downstream actors. If it runs with limited permissions, set
+one explicit token in the Apify Console actor environment:
 
-Set **one** of these in Apify Console (Actor → Settings → Environment variables):
+- `DOWNSTREAM_APIFY_TOKEN` preferred.
+- `ROUTER_APIFY_TOKEN` fallback name.
 
-- `DOWNSTREAM_APIFY_TOKEN` (preferred)
-- `ROUTER_APIFY_TOKEN` (fallback name)
+Never commit real tokens to this repository.
 
 ## Deployment
 
@@ -54,15 +53,17 @@ apify login
 apify push
 ```
 
-## Output schema
+## Output Schema
 
-The Actor pushes a list of normalized comment-like dicts to the default dataset.
+The actor pushes normalized items to the default dataset. Common fields:
 
-Common fields:
+- `text` required.
+- `author`, `timestamp`, `likes` optional.
+- `sourceUrl`, `platform`, `type`.
+- `source_comment_id`, `parent_comment_id`, `reply_depth` when available.
 
-- `text` (required)
-- `author` (optional)
-- `timestamp` (optional)
-- `likes` (optional)
-- `sourceUrl`, `platform`, `type`
-- `source_comment_id`, `parent_comment_id`, `reply_depth` (when available)
+## Third-Party Dependency Note
+
+The router is configured to call third-party Apify Store actors. Availability,
+pricing, and terms for those actors are controlled by their maintainers, not by
+this repository.

@@ -22,7 +22,7 @@ See `docs/ARCHITECTURE.md` for a fuller diagram and data flow.
 
 ### 1) Install dependencies
 
-From the repo root:
+From the repository root:
 
 ```bash
 python -m venv .venv
@@ -32,11 +32,11 @@ pip install -r "Backend Development/requirements.txt"
 
 ### 2) Configure environment
 
-This project reads configuration from a `.env` file at the repository root.
+The backend reads configuration from `Backend Development/.env`.
 
 Minimal `.env` examples:
 
-**Gemini (default)**
+**Gemini**
 
 ```bash
 LLM_PROVIDER=gemini
