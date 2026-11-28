@@ -1,14 +1,34 @@
-# AI Comment Summarizer
+# LLM-based Online Comments Summarizer｜硕士毕业项目
+
+Chrome MV3 / Vue 3 与 FastAPI 构成的评论分析应用，结合页面采集、评论排序和大模型摘要，将评论转化为可阅读、可核对的主题与观点整理。
+
+## Personal contribution / 个人贡献
+
+韦京良：核心开发成员（全栈与大模型算法）。主要模块均有参与，投入最多的是前端界面、交互与结果展示，其次是后端接口与大模型接入；其他模块为参与开发。该仓库展示完整团队成果，不代表个人独立完成所有模块或担任项目负责人。项目对接美国客户，参与英文演示、问答及团队协作。
+
+## Technical evidence / 技术重点
+
+- 双路径分析：Basic 使用页面 DOM，Deep 扩展后端采集与分析，以覆盖范围和耗时进行取舍。
+- 分离采集、清洗去重、评论排序与模型总结；代表性评论作为摘要依据，降低仅看高赞评论造成的信息偏差。
+- 多智能体管线分别处理摘要、主题/情感与上下文，再汇总结果；结合取消、缓存与异常恢复控制长请求。
+- 下方列出的平台和模块是仓库整体能力；各平台支持程度和个人贡献分别说明。
+- 仓库含 prompt evaluation 与 verification 入口；评估工具存在不等于已经取得特定指标，ROUGE/BERTScore 也不能替代事实一致性验收。
+
+```mermaid
+flowchart LR
+ Extension[Chrome extension / Vue] --> API[FastAPI]
+ API --> Collect[DOM / Playwright / optional Apify]
+ Collect --> Rank[Clean, deduplicate and rank]
+ Rank --> Agents[LLM analysis agents]
+ Agents --> Result[Summary and representative comments]
+ Result --> Extension
+```
 
 AI Comment Summarizer is a team capstone project that summarizes public
 comment sections from a Chrome extension. The extension collects comments from
 the active page, sends them to a FastAPI backend, and returns an
 opinion-balanced summary grounded in representative comments rather than only
 the most-liked replies.
-
-This repository presents the complete team project. Individual contribution
-details should be added by the repository owner before using it as a personal
-portfolio item.
 
 ## What It Does
 
@@ -256,7 +276,6 @@ Common frontend variables:
 
 - No license is currently included. Add a license only after the team confirms
   the intended open-source terms.
-- This is a team capstone project. Add a short, accurate personal contribution
-  section before using the repository in an individual job application.
+- Personal contribution is documented above; the complete repository remains a team project.
 - If any real API key was ever committed in another clone or branch, rotate it
   before making the repository public.
